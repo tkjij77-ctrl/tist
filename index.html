@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tist - HuggingFace Spaces Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card" id="loginCard">
+    <div class="logo">⚡ Tist</div>
+    <p class="subtitle">ادخل HuggingFace Token عشان تشوف Spaces بتاعتك</p>
+    <div class="input-group">
+      <input type="password" id="tokenInput" class="input" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+      <button class="btn" id="connectBtn" onclick="connect()">Connect</button>
+    </div>
+    <div class="hint">الـ Token مش بيتخزن غير في متصفحك محلياً</div>
+    <div id="loginError" class="error hidden"></div>
+  </div>
+
+  <div class="card hidden" id="spacesCard">
+    <div class="top-bar">
+      <div>
+        <span class="logo-small">⚡ Tist</span>
+        <span class="user-badge" id="userBadge"></span>
+      </div>
+      <button class="btn secondary small" onclick="disconnect()">Disconnect</button>
+    </div>
+    <h2>Spaces <span id="spaceCount" class="count-badge"></span></h2>
+    <div id="spaceList" class="space-list"></div>
+    <div id="spacesError" class="error hidden"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

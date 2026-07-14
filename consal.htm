@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Console - Tist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="console-body">
+
+<div class="console-wrap">
+  <div class="console-header">
+    <span class="console-dot red"></span>
+    <span class="console-dot yellow"></span>
+    <span class="console-dot green"></span>
+    <span class="console-title" id="consoleTitle">Console</span>
+  </div>
+
+  <div class="console-output" id="consoleOutput">
+    <div class="line"><span class="prompt">tist:~$</span> connecting to space...</div>
+  </div>
+
+  <div class="console-input-row">
+    <span class="prompt">tist:~$</span>
+    <input type="text" id="cmdInput" class="console-input" placeholder="write a command..." autofocus>
+  </div>
+
+  <div class="console-actions">
+    <button class="btn" id="openBtn" onclick="openSpace()">&#8599; Open Gradio Console</button>
+    <button class="btn secondary" onclick="window.location='/'">&#8592; Back</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const space = params.get('space');
+const token = localStorage.getItem('hf_token');
+
+if (!space) {
+  addLine('error: no space specified. add ?space=username/name');
+} else {
+  renderConsole(space);
+}
+</script>
+</body>
+</html>
