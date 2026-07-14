@@ -23,10 +23,16 @@ async function connect() {
     localStorage.setItem('hf_token', token);
     document.getElementById('loginCard').classList.add('hidden');
     document.getElementById('spacesCard').classList.remove('hidden');
-    document.getElementById('userBadge').textContent = '@' + who.name;
+    document.getElementById('userBadge').textContent = '@' + (who.name || who.user || 'user');
     await loadSpaces();
   } catch (e) {
-    err.textContent = e.message.includes('401') ? 'Invalid token' : e.message;
+    const msg = e.message || '';
+    if (msg.includes('401') || msg.includes('Invalid username'))
+      err.textContent = 'التوكن مش شغال. روح لـ hf.co/settings/tokens واعمل توكن جديد وانسخه';
+    else if (msg.includes('Failed to fetch') || msg.includes('NetworkError'))
+      err.textContent = 'مشكلة اتصال - تأكد من اتصالك بالنت';
+    else
+      err.textContent = msg;
     err.classList.remove('hidden');
   } finally {
     document.getElementById('connectBtn').textContent = 'Connect';
