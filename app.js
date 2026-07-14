@@ -18,7 +18,7 @@ async function connect() {
   document.getElementById('connectBtn').textContent = 'جاري الاتصال...';
 
   try {
-    const who = await hfFetch('/whoami');
+    const who = await hfFetch('/whoami-v2');
     user = who;
     localStorage.setItem('hf_token', token);
     document.getElementById('loginCard').classList.add('hidden');
