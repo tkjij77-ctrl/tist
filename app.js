@@ -150,11 +150,4 @@ function openSpace() {
   if (space) window.open('https://huggingface.co/spaces/' + space, '_blank');
 }
 
-/* ====== AUTO-CONNECT ====== */
-if (document.getElementById('tokenInput')) {
-  const saved = localStorage.getItem('hf_token');
-  if (saved) {
-    document.getElementById('tokenInput').value = saved;
-    connect();
-  }
-}
+
