@@ -19,11 +19,12 @@ async function connect() {
 
   try {
     const who = await hfFetch('/whoami-v2');
-    user = who;
+    const rawUser = who.user || who;
+    user = { name: rawUser.name || rawUser.user || rawUser, raw: who };
     localStorage.setItem('hf_token', token);
     document.getElementById('loginCard').classList.add('hidden');
     document.getElementById('spacesCard').classList.remove('hidden');
-    document.getElementById('userBadge').textContent = '@' + (who.name || who.user || 'user');
+    document.getElementById('userBadge').textContent = '@' + user.name;
     await loadSpaces();
   } catch (e) {
     const msg = e.message || '';
